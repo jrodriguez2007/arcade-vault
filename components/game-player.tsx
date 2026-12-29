@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useState } from "react";
+import { GameOverModal } from "@/components/game-over-modal";
 import { useSession } from "@/components/session-provider";
 import type { Game } from "@/lib/games";
+import { addScore } from "@/lib/storage";
 
 const TICK_MS = 220;
 const POINTS_PER_LEVEL = 2500;
@@ -15,9 +17,11 @@ export function GamePlayer({ game }: { game: Game }) {
   const [score, setScore] = useState(0);
   const [paused, setPaused] = useState(false);
   const [over, setOver] = useState(false);
+  // null = el jugador no lo ha editado en el modal
+  const [editedName, setEditedName] = useState<string | null>(null);
 
   const level = 1 + Math.floor(score / POINTS_PER_LEVEL);
-  const name = user?.name ?? "INVITADO";
+  const name = editedName ?? user?.name ?? "INVITADO";
 
   const restart = useCallback(() => {
     setScore(0);
@@ -26,7 +30,13 @@ export function GamePlayer({ game }: { game: Game }) {
   }, []);
 
   // Next.js oculta la página al navegar en vez de desmontarla: al volver debe empezar otra partida.
-  useLayoutEffect(() => restart, [restart]);
+  useLayoutEffect(
+    () => () => {
+      restart();
+      setEditedName(null);
+    },
+    [restart],
+  );
 
   useEffect(() => {
     if (paused || over) return;
@@ -110,6 +120,16 @@ export function GamePlayer({ game }: { game: Game }) {
           <span>CARGA · 1MB</span>
         </div>
       </div>
+
+      {over && (
+        <GameOverModal
+          score={score}
+          name={name}
+          onNameChange={setEditedName}
+          onSave={() => addScore({ game: game.id, score, name })}
+          onRestart={restart}
+        />
+      )}
     </div>
   );
 }
