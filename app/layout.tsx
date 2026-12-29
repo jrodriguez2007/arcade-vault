@@ -9,6 +9,8 @@ const pressStart = Press_Start_2P({
   variable: "--font-press-start",
   weight: "400",
   subsets: ["latin"],
+  // La fuente de reserva ajustada de Next agranda los símbolos que esta no trae, como ♥ y ★.
+  adjustFontFallback: false,
 });
 
 const jetbrainsMono = JetBrains_Mono({
