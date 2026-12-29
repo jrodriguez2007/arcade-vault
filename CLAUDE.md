@@ -22,6 +22,9 @@ No test runner is configured yet.
 ## Styles
 Usa siempre el /frontend-design para diseñar la interfaz del usuario
 
+## Playwright
+Graba todos los screenshots de Playwright en `.playwright-screenshots/`: pasa siempre `filename: ".playwright-screenshots/<nombre-descriptivo>.png"` a `browser_take_screenshot` (sin `filename` se guardan en `.playwright-mcp/`).
+
 ## Stack and non-obvious configuration
 
 - **Next.js 16.5 / React 19.3, App Router only** (`app/`). APIs differ from older Next.js — check `node_modules/next/dist/docs/` before using an API you are unsure of.

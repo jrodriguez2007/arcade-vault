@@ -71,6 +71,9 @@
   
   /* El reset de Tailwind quita la negrita de los títulos, que el template sí usa. */
   h1, h2, h3 { font-weight: bold; }
+  
+  /* También quita estos valores del navegador en los campos de texto. */
+  input { padding: 1px 2px; letter-spacing: normal; }
 }
 
 /* Clases del template en la capa components: las utilidades de Tailwind pueden sobrescribirlas. */
@@ -244,6 +247,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    text-align: center; /* los enlaces con .btn no lo traen de serie, los <button> sí */
     gap: 10px;
     padding: 12px 20px;
     font-family: var(--pixel);

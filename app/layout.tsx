@@ -5,11 +5,12 @@ import { Nav } from "@/components/nav";
 import { SessionProvider } from "@/components/session-provider";
 import "./globals.css";
 
+// adjustFontFallback: la fuente de reserva ajustada de Next cambia el tamaño de los símbolos
+// que estas fuentes no traen, como ♥, ★ y ▲.
 const pressStart = Press_Start_2P({
   variable: "--font-press-start",
   weight: "400",
   subsets: ["latin"],
-  // La fuente de reserva ajustada de Next agranda los símbolos que esta no trae, como ♥ y ★.
   adjustFontFallback: false,
 });
 
@@ -17,12 +18,14 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   weight: ["400", "500", "700"],
   subsets: ["latin"],
+  adjustFontFallback: false,
 });
 
 const courierPrime = Courier_Prime({
   variable: "--font-courier-prime",
   weight: ["400", "700"],
   subsets: ["latin"],
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
