@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Courier_Prime, JetBrains_Mono, Press_Start_2P } from "next/font/google";
+import { Footer } from "@/components/footer";
+import { Nav } from "@/components/nav";
 import { SessionProvider } from "@/components/session-provider";
 import "./globals.css";
 
@@ -37,7 +39,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="av-noise" aria-hidden="true" />
         <div id="root">
           <SessionProvider>
+            <Nav />
             <main className="av-main">{children}</main>
+            <Footer />
           </SessionProvider>
         </div>
       </body>
