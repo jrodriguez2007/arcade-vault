@@ -1,5 +1,4 @@
-import { GameCard } from "@/components/game-card";
-import { GAMES } from "@/lib/games";
+import { Library } from "@/components/library";
 
 export default function Home() {
   return (
@@ -11,11 +10,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="av-grid">
-        {GAMES.map((game) => (
-          <GameCard key={game.id} game={game} />
-        ))}
-      </div>
+      <Library />
     </div>
   );
 }
