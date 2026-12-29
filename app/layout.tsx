@@ -1,23 +1,31 @@
 import type { Metadata } from "next";
 import { Courier_Prime, JetBrains_Mono, Press_Start_2P } from "next/font/google";
+import { Footer } from "@/components/footer";
+import { Nav } from "@/components/nav";
+import { SessionProvider } from "@/components/session-provider";
 import "./globals.css";
 
+// adjustFontFallback: la fuente de reserva ajustada de Next cambia el tamaño de los símbolos
+// que estas fuentes no traen, como ♥, ★ y ▲.
 const pressStart = Press_Start_2P({
   variable: "--font-press-start",
   weight: "400",
   subsets: ["latin"],
+  adjustFontFallback: false,
 });
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   weight: ["400", "500", "700"],
   subsets: ["latin"],
+  adjustFontFallback: false,
 });
 
 const courierPrime = Courier_Prime({
   variable: "--font-courier-prime",
   weight: ["400", "700"],
   subsets: ["latin"],
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -35,7 +43,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="av-bg" aria-hidden="true" />
         <div className="av-noise" aria-hidden="true" />
         <div id="root">
-          <main className="av-main">{children}</main>
+          <SessionProvider>
+            <Nav />
+            <main className="av-main">{children}</main>
+            <Footer />
+          </SessionProvider>
         </div>
       </body>
     </html>
