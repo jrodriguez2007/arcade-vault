@@ -18,7 +18,7 @@ export default function NotFound() {
       <p style={{ margin: "32px 0 24px", color: "var(--ink-dim)" }}>
         Esta página no existe. Revisa la dirección o elige un juego en la biblioteca.
       </p>
-      <Link href="/" className="btn lg">
+      <Link href="/games" className="btn lg">
         VOLVER A LA BIBLIOTECA
       </Link>
     </div>

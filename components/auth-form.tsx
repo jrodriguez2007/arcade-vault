@@ -29,7 +29,7 @@ export function AuthForm() {
   const submit = (event: FormEvent) => {
     event.preventDefault();
     signIn(name);
-    router.push("/");
+    router.push("/games");
   };
 
   return (
@@ -112,7 +112,7 @@ export function AuthForm() {
         </form>
 
         <Link
-          href="/"
+          href="/games"
           className="btn ghost"
           style={{ width: "100%", marginTop: 10 }}
           onClick={signOut}
