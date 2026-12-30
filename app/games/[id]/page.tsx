@@ -12,7 +12,7 @@ export function generateStaticParams() {
   return GAMES.map(({ id }) => ({ id }));
 }
 
-export default async function GameDetailPage({ params }: PageProps<"/juego/[id]">) {
+export default async function GameDetailPage({ params }: PageProps<"/games/[id]">) {
   const { id } = await params;
   const game = getGame(id);
   if (!game) notFound();
@@ -61,10 +61,10 @@ export default async function GameDetailPage({ params }: PageProps<"/juego/[id]"
             </div>
           </div>
           <div className="detail-actions">
-            <Link href={`/juego/${game.id}/jugar`} className="btn xl pulse">
+            <Link href={`/games/${game.id}/play`} className="btn xl pulse">
               ▶ JUGAR AHORA
             </Link>
-            <Link href="/" className="btn ghost lg">
+            <Link href="/games" className="btn ghost lg">
               VOLVER AL VAULT
             </Link>
           </div>

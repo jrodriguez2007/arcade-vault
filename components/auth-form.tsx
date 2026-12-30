@@ -1,24 +1,40 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useId, useLayoutEffect, useState, type FormEvent } from "react";
 import { useSession } from "@/components/session-provider";
 
+type Tab = "in" | "up";
+
+/** La URL decide la pestaña al llegar: /access?tab=signup abre CREAR CUENTA. */
+export function AuthFormFromUrl() {
+  return <AuthForm urlTab={useSearchParams().get("tab") === "signup" ? "up" : "in"} />;
+}
+
 /** Acceso simulado: acepta cualquier dato, y la contraseña y el correo no se guardan. */
-export function AuthForm() {
+export function AuthForm({ urlTab }: { urlTab: Tab }) {
   const router = useRouter();
   const { signIn, signOut } = useSession();
   const id = useId();
-  const [tab, setTab] = useState<"in" | "up">("in");
+  // null = el usuario no ha elegido pestaña, así que manda la URL.
+  const [chosenTab, setChosenTab] = useState<Tab | null>(null);
+  const [lastUrlTab, setLastUrlTab] = useState(urlTab);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
+  // Una URL nueva vuelve a mandar sobre la pestaña elegida, sin borrar lo escrito.
+  if (urlTab !== lastUrlTab) {
+    setLastUrlTab(urlTab);
+    setChosenTab(null);
+  }
+  const tab = chosenTab ?? urlTab;
+
   // Next.js oculta la página al navegar en vez de desmontarla: sin esto, la contraseña seguiría escrita al volver.
   useLayoutEffect(
     () => () => {
-      setTab("in");
+      setChosenTab(null);
       setName("");
       setEmail("");
       setPassword("");
@@ -29,7 +45,7 @@ export function AuthForm() {
   const submit = (event: FormEvent) => {
     event.preventDefault();
     signIn(name);
-    router.push("/");
+    router.push("/games");
   };
 
   return (
@@ -56,7 +72,7 @@ export function AuthForm() {
             type="button"
             className={tab === "in" ? "on" : ""}
             aria-pressed={tab === "in"}
-            onClick={() => setTab("in")}
+            onClick={() => setChosenTab("in")}
           >
             INICIAR SESIÓN
           </button>
@@ -64,7 +80,7 @@ export function AuthForm() {
             type="button"
             className={tab === "up" ? "on" : ""}
             aria-pressed={tab === "up"}
-            onClick={() => setTab("up")}
+            onClick={() => setChosenTab("up")}
           >
             CREAR CUENTA
           </button>
@@ -112,7 +128,7 @@ export function AuthForm() {
         </form>
 
         <Link
-          href="/"
+          href="/games"
           className="btn ghost"
           style={{ width: "100%", marginTop: 10 }}
           onClick={signOut}

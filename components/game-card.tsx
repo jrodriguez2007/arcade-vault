@@ -22,7 +22,7 @@ export function GameCard({ game }: { game: Game }) {
   return (
     // Next.js conserva la página al navegar: sin reiniciar en el clic, la tarjeta seguiría inclinada al volver.
     <Link
-      href={`/juego/${game.id}`}
+      href={`/games/${game.id}`}
       className="card"
       onMouseMove={tilt}
       onMouseLeave={resetTilt}

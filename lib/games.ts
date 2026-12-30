@@ -1,7 +1,7 @@
 export type Category = "ARCADE" | "PUZZLE" | "SHOOTER" | "VERSUS";
 
 export type Game = {
-  /** También es el segmento de la URL: /juego/[id] */
+  /** También es el segmento de la URL: /games/[id] */
   id: string;
   title: string;
   short: string;
