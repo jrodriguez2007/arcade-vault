@@ -15,12 +15,12 @@ const LINKS: NavLink[] = [
   {
     href: "/",
     label: "Biblioteca",
-    isActive: (path) => path === "/" || path.startsWith("/juego/"),
+    isActive: (path) => path === "/" || path.startsWith("/games/"),
   },
   {
-    href: "/salon",
+    href: "/hall-of-fame",
     label: "Salón de la Fama",
-    isActive: (path) => path === "/salon",
+    isActive: (path) => path === "/hall-of-fame",
   },
 ];
 
@@ -80,9 +80,9 @@ export function Nav() {
   }, [open, dismiss]);
 
   const accountLink: NavLink = {
-    href: "/acceso",
+    href: "/access",
     label: user ? "Cuenta" : "Iniciar Sesión",
-    isActive: (path) => path === "/acceso",
+    isActive: (path) => path === "/access",
   };
 
   return (
@@ -112,7 +112,7 @@ export function Nav() {
             {user.name} ▾
           </button>
         ) : (
-          <Link href="/acceso" className="btn auth-btn">
+          <Link href="/access" className="btn auth-btn">
             Iniciar Sesión
           </Link>
         )}
