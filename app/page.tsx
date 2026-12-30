@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { FeatureIcon, type FeatureIconKind } from "@/components/home/feature-icon";
 import { FloatingSilhouettes } from "@/components/home/floating-silhouettes";
+import { MiniCard } from "@/components/home/mini-card";
 import { Reveal } from "@/components/home/reveal";
+import { GAMES } from "@/lib/games";
 
 type Color = "cyan" | "magenta" | "green" | "yellow";
 
@@ -30,6 +32,12 @@ const FEATURES: { icon: FeatureIconKind; title: string; text: string; color: Col
     text: "Agregamos nuevos juegos constantemente. Vuelve seguido, siempre habrá algo nuevo que jugar.",
     color: "green",
   },
+];
+
+const STATS = [
+  { value: "12+", unit: "JUEGOS", note: "Y CONTANDO" },
+  { value: "MILES", unit: "DE PARTIDAS", note: "JUGADAS CADA DÍA" },
+  { value: "GLOBAL", unit: "RANKING", note: "COMPITE CON EL MUNDO" },
 ];
 
 function SectionHead({ number, title, color }: { number: string; title: string; color: Color }) {
@@ -87,6 +95,36 @@ export default function Home() {
               <FeatureIcon kind={icon} />
               <div className="ft-title pixel">{title}</div>
               <div className="ft-desc">{text}</div>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+
+      <Reveal className="home-section">
+        <SectionHead number="02" title="JUEGOS DISPONIBLES AHORA" color="cyan" />
+        <div className="mini-rail">
+          {GAMES.slice(0, 6).map((game) => (
+            <MiniCard key={game.id} game={game} />
+          ))}
+        </div>
+        <div style={{ textAlign: "center", marginTop: 24 }}>
+          <Link href="/games" className="btn lg">
+            VER TODOS LOS JUEGOS →
+          </Link>
+        </div>
+      </Reveal>
+
+      <Reveal className="home-stats">
+        <div className="stats-inner">
+          {STATS.map(({ value, unit, note }, index) => (
+            <div
+              key={value}
+              className="stat-block"
+              style={{ transitionDelay: `${index * 90}ms` }}
+            >
+              <div className="stat-n neon-yellow">{value}</div>
+              <div className="stat-u pixel">{unit}</div>
+              <div className="stat-s">{note}</div>
             </div>
           ))}
         </div>
